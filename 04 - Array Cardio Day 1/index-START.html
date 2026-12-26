@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Array Cardio 💪</title>
   <link rel="icon" href="https://fav.farm/🔥" />
 </head>
+
 <body>
   <p><em>Psst: have a look at the JavaScript Console</em> 💁</p>
   <script>
@@ -35,32 +37,76 @@
       'Berne, Eric', 'Berra, Yogi', 'Berry, Wendell', 'Bevan, Aneurin', 'Ben-Gurion, David', 'Bevel, Ken', 'Biden, Joseph', 'Bennington, Chester', 'Bierce, Ambrose',
       'Billings, Josh', 'Birrell, Augustine', 'Blair, Tony', 'Beecher, Henry', 'Biondo, Frank'
     ];
-    
+
     // Array.prototype.filter()
     // 1. Filter the list of inventors for those who were born in the 1500's
+    const inTheFifteenHundreds = inventors.filter(inventor => (inventor.year < 1600 && inventor.year > 1499));
+    console.table(inTheFifteenHundreds);
+
 
     // Array.prototype.map()
     // 2. Give us an array of the inventors first and last names
+    const inventorNames = inventors.map(inventor => (
+      `${inventor.first} ${inventor.last}`));
+      console.table(inventorNames);
 
     // Array.prototype.sort()
     // 3. Sort the inventors by birthdate, oldest to youngest
+       const inventorBirthdates = inventors.sort((a, b) => a.year > b.year ? 1 : -1); // ternary operator as conditional shorthand to illustrate the difference between subtraction if a is greater than or less than b
+       console.table(inventorBirthdates);
 
     // Array.prototype.reduce()
     // 4. How many years did all the inventors live all together?
-
+    const yearsLived = inventors.reduce((totalYears, currentInventorLifespan) => {return totalYears + (currentInventorLifespan.passed - currentInventorLifespan.year)}, 0);
+    console.log(yearsLived);
     // 5. Sort the inventors by years lived
+function sortByLifespan (a, b) {
+return (a.passed - a.year ) > (b.passed - b.year) ? -1 : 1;
+    }
+     const inventorLifespans = inventors.sort(sortByLifespan);
+    console.table(inventorBirthdates);
 
     // 6. create a list of Boulevards in Paris that contain 'de' anywhere in the name
     // https://en.wikipedia.org/wiki/Category:Boulevards_in_Paris
 
+    let summedYears = 0;
+
+// using a `for loop` to reproduce what reduce does
+
+for (let i = 0; i < inventors.length; i++) {
+  summedYears += inventors[i].passed - inventors[i].year;
+} 
+console.log(summedYears);
 
     // 7. sort Exercise
     // Sort the people alphabetically by last name
 
+    const sortedLastNames = people.sort()
+    console.log(sortedLastNames);
+
     // 8. Reduce Exercise
     // Sum up the instances of each of these
-    const data = ['car', 'car', 'truck', 'truck', 'bike', 'walk', 'car', 'van', 'bike', 'walk', 'car', 'van', 'car', 'truck' ];
+    const data = ['car', 'car', 'truck', 'truck', 'bike', 'walk', 'car', 'van', 'bike', 'walk', 'car', 'van', 'car', 'truck'];
+
+    const countedWords = {};
+      for (const word of data) {
+        const currentWord = countedWords[word] ?? 0;
+  countedWords[word] = currentWord + 1;
+}
+
+console.log(countedWords);
+
+const currentWordsAgain = data.reduce((totalCount, currentWord) => {
+  if(!totalCount[currentWord]) {
+    totalCount[currentWord] = 0;
+  }
+  totalCount[currentWord]++;
+  return totalCount;
+}, {});
+
+console.log(currentWordsAgain);
 
   </script>
 </body>
+
 </html>
